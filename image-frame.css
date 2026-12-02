@@ -1,0 +1,172 @@
+/*
+ * image-frame styles. Theme with these custom properties (set them on :root or any ancestor of <body>):
+ *   --image-frame-backdrop, --image-frame-button-bg, --image-frame-button-fg,
+ *   --image-frame-accent, --image-frame-accent-fg, --image-frame-count-bg,
+ *   --image-frame-count-fg, --image-frame-z-index
+ */
+
+.image-frame,
+.image-frame * {
+  box-sizing: border-box;
+}
+
+.image-frame {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  background: var(--image-frame-backdrop, rgba(0, 0, 0, 0.85));
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0s 0.3s,
+    z-index 0s 0.3s;
+}
+
+.image-frame.is-open {
+  opacity: 1;
+  visibility: visible;
+  z-index: var(--image-frame-z-index, 100);
+  transition:
+    z-index 0s 0s,
+    opacity 0.3s,
+    visibility 0s 0s;
+}
+
+@media (min-width: 768px) {
+  .image-frame {
+    padding: 0 55px;
+  }
+}
+
+.image-frame img {
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 90px);
+  vertical-align: middle;
+}
+
+.image-frame-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.image-frame-content {
+  position: relative;
+}
+
+.image-frame-content-inner {
+  opacity: 0;
+}
+
+.image-frame.is-open .image-frame-content-inner {
+  opacity: 1;
+  transition: opacity 0.3s;
+}
+
+.image-frame-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 4px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--image-frame-button-fg, #fff);
+  font: inherit;
+  cursor: pointer;
+}
+
+.image-frame-button[hidden] {
+  display: none;
+}
+
+.image-frame-button:hover,
+.image-frame-button:focus-visible {
+  background: var(--image-frame-accent, #fff);
+  color: var(--image-frame-accent-fg, #111);
+  outline: none;
+}
+
+.image-frame-prev,
+.image-frame-next {
+  position: absolute;
+  padding: 8px 8px;
+  background: var(--image-frame-button-bg, #2b2b2b);
+}
+
+.image-frame-prev {
+  left: 12px;
+}
+
+.image-frame-next {
+  right: 12px;
+}
+
+.image-frame-toolbar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 6px;
+}
+
+.image-frame-count {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: var(--image-frame-count-bg, #3a3a3a);
+  color: var(--image-frame-count-fg, #ddd);
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .image-frame-zoom-in,
+  .image-frame-zoom-out {
+    display: none;
+  }
+}
+
+/* Zoomed: image at natural size, drag to pan. */
+.image-frame.is-zoomed {
+  padding: 0;
+}
+
+.image-frame.is-zoomed img {
+  max-width: none;
+  max-height: none;
+  transform-origin: top left;
+  pointer-events: none;
+  user-select: none;
+}
+
+.image-frame.is-zoomed .image-frame-content {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: calc(100% - 50px);
+  overflow: hidden;
+  cursor: grab;
+}
+
+.image-frame.is-zoomed .image-frame-content-inner {
+  display: flex;
+  justify-content: safe center;
+  align-items: safe center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.image-frame.is-zoomed .image-frame-prev,
+.image-frame.is-zoomed .image-frame-next {
+  display: none;
+}

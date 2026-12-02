@@ -1,0 +1,24 @@
+{
+  "name": "image-frame",
+  "version": "0.1.0",
+  "description": "Tiny dependency-free image lightbox.",
+  "license": "MIT",
+  "main": "image-frame.js",
+  "types": "image-frame.d.ts",
+  "style": "image-frame.css",
+  "files": [
+    "image-frame.js",
+    "image-frame.css",
+    "image-frame.d.ts"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "keywords": [
+    "lightbox",
+    "image",
+    "gallery",
+    "zoom",
+    "vanilla-js"
+  ]
+}
